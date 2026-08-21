@@ -21,7 +21,18 @@
   }
 })();
 </script>
-</head><body data-page="news"><a href="#main" class="skip-link">Skip to content</a>
+<style>
+[data-es]{display:none}
+html[lang="es"] [data-en]{display:none}
+html[lang="es"] [data-es]{display:revert}
+.lang-switcher{display:flex;gap:.4rem;align-items:center}
+.lang-switcher button{background:none;border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.5);font-family:'Barlow Condensed',sans-serif;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 8px;border-radius:2px;cursor:pointer;transition:all .2s}
+.lang-switcher button.active,.lang-switcher button:hover{background:#E8162A;color:#fff;border-color:#E8162A}
+.ven-badge{display:flex;align-items:center;gap:6px;font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.6);border:1px solid rgba(232,22,42,.3);background:rgba(232,22,42,.08);padding:5px 10px;border-radius:2px;text-decoration:none;transition:all .2s;white-space:nowrap}
+.ven-badge:hover{border-color:#E8162A;color:#fff}
+.ven-badge .dot{width:6px;height:6px;border-radius:50%;background:#E8162A;flex-shrink:0;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+</style></head><body data-page="news"><a href="#main" class="skip-link">Skip to content</a>
 <nav aria-label="Main navigation">
   <a href="/" class="nav-logo" data-track="nav_home">Del Grosso<span>Racing</span></a>
   <button class="mobile-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
@@ -47,4 +58,18 @@
   <div class="footer-brand">Del Grosso<span>Racing</span></div>
   <div class="footer-copy">© 2026 Emmilio Valentino Del Grosso · delgrossoracing.com</div>
 </footer>
-<script src="/assets/js/main.js" defer></script><script src="/assets/js/news.js" defer></script></body></html>
+<script src="/assets/js/main.js" defer></script><script src="/assets/js/news.js" defer></script>
+<script>
+function setLang(l){
+  document.documentElement.lang = l;
+  var en = document.getElementById('btn-en');
+  var es = document.getElementById('btn-es');
+  if(en) en.classList.toggle('active', l==='en');
+  if(es) es.classList.toggle('active', l==='es');
+  try{ localStorage.setItem('lang', l); }catch(e){}
+}
+(function(){
+  var s; try{ s = localStorage.getItem('lang'); }catch(e){}
+  if(s) setLang(s); else setLang('en');
+})();
+</script></body></html>

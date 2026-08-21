@@ -6,3 +6,5 @@
 /admin/* /admin/index.html 200
 /forms /forms.html 200
 /post/:slug /post/:slug/ 301
+/post/*/ /post.html 200
+/post/* /post.html 200
