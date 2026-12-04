@@ -70,6 +70,15 @@
   });
 
   /* ---- Forms: show "sending" while Netlify handles the submit ---- */
+  var gi = d.querySelectorAll('.gallery img');
+  if (gi.length) {
+    var lb = d.createElement('div'); lb.className = 'lightbox'; lb.setAttribute('role', 'dialog');
+    lb.innerHTML = '<button type="button" aria-label="Close">×</button><img alt="">';
+    d.body.appendChild(lb); var big = lb.querySelector('img');
+    gi.forEach(function (im) { im.addEventListener('click', function () { big.src = im.getAttribute('src'); big.alt = im.alt; lb.classList.add('open'); }); });
+    lb.addEventListener('click', function () { lb.classList.remove('open'); });
+    d.addEventListener('keydown', function (e) { if (e.key === 'Escape') lb.classList.remove('open'); });
+  }
   d.querySelectorAll('form[data-netlify]').forEach(function (f) {
     f.addEventListener('submit', function () {
       var b = f.querySelector('button[type=submit]');
