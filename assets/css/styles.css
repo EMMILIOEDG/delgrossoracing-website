@@ -492,3 +492,20 @@ footer nav a:hover{color:#fff}
 }
 .portrait-grid{height:auto;aspect-ratio:1/1.1}
 @media(min-width:900px){.portrait-grid{aspect-ratio:1/1.05}}
+/* v2.4 · single full-width hero photo, text on the right (desktop) */
+@media(min-width:900px){
+  .hero{background:#0a0a0a}
+  .hero img.bg{left:0;right:0;width:100%;object-position:40% 16%;-webkit-mask-image:none;mask-image:none;filter:none}
+  .hero::after{background:
+    linear-gradient(270deg,rgba(10,10,10,.88) 0%,rgba(10,10,10,.7) 32%,rgba(10,10,10,.15) 58%,rgba(10,10,10,0) 70%),
+    linear-gradient(180deg,rgba(10,10,10,.25) 0%,transparent 20%,transparent 75%,rgba(10,10,10,.9) 100%)}
+  .hero .wrap{display:flex;flex-direction:column;align-items:flex-start;padding-left:calc(var(--pad) + 48%)}
+  .hero .h1{font-size:clamp(3.4rem,6.4vw,6.2rem)}
+  .hero-actions .btn{flex:0 1 auto}
+}
+@media(min-width:900px){
+  .hero .wrap{padding-left:var(--pad)}
+  .hero .wrap>*{margin-left:47%;max-width:53%}
+  .hero .wrap>.h1{max-width:none}
+  .hero-actions{flex-wrap:nowrap}
+}
