@@ -1,10 +1,29 @@
-/news /news/ 301
-/news/ /news/index.html 200
-/thank-you /thank-you/ 301
-/thank-you/ /thank-you/index.html 200
-/admin /admin/ 301
-/admin/* /admin/index.html 200
-/forms /forms.html 200
-/post/:slug /post/:slug/ 301
-/post/*/ /post.html 200
-/post/* /post.html 200
+# ---- Old pages that moved (301 = permanent, keeps Google happy) ----
+/news.html                    /news/        301!
+/thank-you.html               /thank-you/   301!
+/post.html                    /news/        301!
+/post                         /news/        301!
+/post/                        /news/        301!
+/admin                        /             301!
+/admin/*                      /             301!
+/hero.jpeg                    /assets/img/gb4-silverstone-podium.jpg 301!
+
+# ---- Old articles ----
+/post/venezuelan-podium-at-silverstone          /post/venezuelan-podium-at-silverstone-strong-gb4-debut/ 301!
+/post/venezuelan-podium-at-silverstone/         /post/venezuelan-podium-at-silverstone-strong-gb4-debut/ 301!
+/post/grinding-through-zandvoort-a-weekend-of-progress   /news/ 301!
+/post/grinding-through-zandvoort-a-weekend-of-progress/  /news/ 301!
+/post/brands-hatch-step-by-step-forward         /news/ 301!
+/post/brands-hatch-step-by-step-forward/        /news/ 301!
+/post/croft-hard-fights-real-progress           /news/ 301!
+/post/croft-hard-fights-real-progress/          /news/ 301!
+/post/donington-the-final-fight                 /news/ 301!
+/post/donington-the-final-fight/                /news/ 301!
+
+# ---- Old Wix website addresses ----
+/about-4      /#about     301
+/about-3      /#season    301
+/partners     /#partners  301
+/contact-8    /#contact   301
+/blog         /news/      301
+/blog/*       /news/      301
