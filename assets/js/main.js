@@ -54,6 +54,7 @@
   d.querySelectorAll('[data-end]').forEach(function (li) {
     if (new Date(li.getAttribute('data-end') + 'T23:59:59').getTime() < Date.now()) li.classList.add('past');
   });
+  var nx = d.querySelector('.race:not(.past)'); if (nx) nx.classList.add('next');
 
   /* ---- YouTube: load the player only when tapped (keeps pages fast) ---- */
   d.querySelectorAll('.video[data-yt]').forEach(function (v) {
