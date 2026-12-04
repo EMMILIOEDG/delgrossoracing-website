@@ -509,3 +509,24 @@ footer nav a:hover{color:#fff}
   .hero .wrap>.h1{max-width:none}
   .hero-actions{flex-wrap:nowrap}
 }
+/* v2.5 · hero: photo left, text on its own dark side (desktop) */
+.hero .h1,.hero-sub{text-shadow:0 2px 20px rgba(0,0,0,.45)}
+@media(min-width:900px){
+  .hero{background:radial-gradient(60% 70% at 82% 45%,rgba(232,22,42,.14),transparent 65%),#0b0b0b}
+  .hero img.bg{left:0;right:auto;width:58vw;object-position:40% 18%;
+    -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 68%,rgba(0,0,0,.6) 84%,transparent 100%);
+            mask-image:linear-gradient(90deg,#000 0%,#000 68%,rgba(0,0,0,.6) 84%,transparent 100%)}
+  .hero::after{background:linear-gradient(180deg,rgba(11,11,11,.2) 0%,transparent 18%,transparent 78%,rgba(11,11,11,.95) 100%)}
+  .hero .wrap>*{margin-left:max(0px,calc(57vw - max(0px,(100vw - var(--max))/2) - var(--pad)));max-width:min(40vw,560px)}
+  .hero .wrap>.h1{max-width:none}
+  .hero .h1{font-size:min(5.8rem,7.2vw)}
+  .hero-sub{font-size:clamp(1rem,1.25vw,1.15rem);color:rgba(255,255,255,.88)}
+}
+@media(min-width:900px){.hero-actions{flex-wrap:wrap}.hero-actions .btn{flex:none;white-space:nowrap}.hero .tag{white-space:nowrap;max-width:none}}
+@media(min-width:900px){.hero-actions{flex-direction:row;align-items:center;gap:.75rem}.hero-actions .btn{width:auto}}
+@media(min-width:900px) and (max-width:1199px){.hero .tag{white-space:normal}}
+@media(min-width:900px){
+  .hero .wrap{max-width:none}
+  .hero .wrap>*{margin-left:calc(57vw - var(--pad))}
+}
+@media(min-width:1600px){.hero .wrap>*{margin-left:calc(56vw - var(--pad))}}
