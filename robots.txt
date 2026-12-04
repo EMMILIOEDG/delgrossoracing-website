@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-Disallow: /forms.html
 Sitemap: https://delgrossoracing.com/sitemap.xml

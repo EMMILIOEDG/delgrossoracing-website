@@ -530,3 +530,4 @@ footer nav a:hover{color:#fff}
   .hero .wrap>*{margin-left:calc(57vw - var(--pad))}
 }
 @media(min-width:1600px){.hero .wrap>*{margin-left:calc(56vw - var(--pad))}}
+.captcha{min-height:78px;overflow:hidden;max-width:100%}
