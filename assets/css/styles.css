@@ -531,3 +531,12 @@ footer nav a:hover{color:#fff}
 }
 @media(min-width:1600px){.hero .wrap>*{margin-left:calc(56vw - var(--pad))}}
 .captcha{min-height:78px;overflow:hidden;max-width:100%}
+/* v2.6 FAQ */
+.faq{display:grid;max-width:860px;margin-top:1.5rem}
+.faq details{border-top:1px solid rgba(255,255,255,.12);padding:1.1rem 0}
+.faq details:last-child{border-bottom:1px solid rgba(255,255,255,.12)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;font-weight:700;font-size:1.12rem;color:var(--white)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--red);font-size:1.6rem;line-height:1;flex:none}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin:.7rem 0 0;color:var(--text);max-width:70ch;line-height:1.6}
