@@ -540,3 +540,55 @@ footer nav a:hover{color:#fff}
 .faq summary::after{content:"+";color:var(--red);font-size:1.6rem;line-height:1;flex:none}
 .faq details[open] summary::after{content:"–"}
 .faq p{margin:.7rem 0 0;color:var(--text);max-width:70ch;line-height:1.6}
+
+/* ===== Polish (Dec 2026): same look, finer feel ===== */
+:root{--ease-out:cubic-bezier(.23,1,.32,1);--ease-io:cubic-bezier(.77,0,.175,1)}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav) + 12px)}
+.reveal{transform:translateY(18px);filter:blur(4px);transition:opacity .7s var(--ease-out),transform .7s var(--ease-out),filter .7s var(--ease-out)}
+.reveal.visible{filter:none}
+.cards>.reveal:nth-child(2),.offer>.reveal:nth-child(2),.gallery>.reveal:nth-child(2){transition-delay:60ms}
+.cards>.reveal:nth-child(3),.offer>.reveal:nth-child(3),.gallery>.reveal:nth-child(3){transition-delay:110ms}
+.offer>.reveal:nth-child(4),.gallery>.reveal:nth-child(4){transition-delay:150ms}
+.offer>.reveal:nth-child(5),.gallery>.reveal:nth-child(5){transition-delay:180ms}
+.offer>.reveal:nth-child(6),.gallery>.reveal:nth-child(6){transition-delay:200ms}
+.hero img.bg{animation:heroIn 1.8s var(--ease-out) both}
+@keyframes heroIn{from{transform:scale(1.06);opacity:.35}}
+.hero .eyebrow,.hero .h1,.hero-sub,.hero-actions,.hero-next{animation:upIn .8s var(--ease-out) both}
+.hero .eyebrow{animation-delay:.15s}.hero .h1{animation-delay:.25s}.hero-sub{animation-delay:.38s}.hero-actions{animation-delay:.48s}.hero-next{animation-delay:.6s}
+@keyframes upIn{from{opacity:0;transform:translateY(16px)}}
+.btn{transition:transform .16s var(--ease-out),background-color .2s ease,color .2s ease,border-color .2s ease,box-shadow .25s ease}
+.btn:active{transform:scale(.97)}
+.press,.card{transition:transform .3s var(--ease-out),border-color .25s ease,box-shadow .3s ease}
+.press:active,.card:active{transform:scale(.985)}
+.gallery figure{overflow:hidden}
+.gallery figure img{transition:transform .7s var(--ease-out)}
+.gallery figure.reveal img{clip-path:inset(0 0 100% 0);transition:clip-path 1s var(--ease-io),transform .7s var(--ease-out)}
+.gallery figure.reveal.visible img{clip-path:inset(0)}
+.nav{transition:box-shadow .3s ease,background-color .3s ease}
+.nav.scrolled{box-shadow:0 12px 32px -20px rgba(0,0,0,.95)}
+.stats b{font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+@media (hover:hover) and (pointer:fine){
+ .btn-red:hover{box-shadow:0 12px 30px -12px rgba(232,22,42,.75)}
+ .press:hover,.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px -24px rgba(0,0,0,.9)}
+ .gallery figure:hover img{transform:scale(1.045)}
+}
+@media (prefers-reduced-motion:reduce){
+ .hero img.bg,.hero .eyebrow,.hero .h1,.hero-sub,.hero-actions,.hero-next{animation:none}
+ .reveal{filter:none}.gallery figure.reveal img{clip-path:none}
+ .btn:active,.press:active,.card:active{transform:none}
+}
+
+/* ===== Polish v2: more premium motion ===== */
+.hero .h1{animation:none}
+.ln{display:block;overflow:hidden;padding-bottom:.04em;margin-bottom:-.04em}
+.ln>span{display:block;transform:translateY(105%);animation:lnUp 1s var(--ease-out) forwards}
+@keyframes lnUp{to{transform:none}}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding:.14em 0 .06em;margin:-.14em 0 -.06em}
+.w>span{display:inline-block;transform:translateY(105%);transition:transform .9s var(--ease-out)}
+.big-title.on .w>span{transform:none}
+.progress{position:fixed;left:0;right:0;top:var(--nav);height:3px;z-index:99;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#FFCC00 0 33.3%,#00247D 33.3% 66.6%,#CF142B 66.6%);pointer-events:none}
+.nav a:not(.btn){position:relative}
+.nav a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--red);transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.nav a:not(.btn):hover::after{transform:scaleX(1);transform-origin:left}}
+@media (prefers-reduced-motion:reduce){.ln>span,.w>span{transform:none;animation:none;transition:none}.progress{display:none}}
