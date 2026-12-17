@@ -592,3 +592,31 @@ html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav) + 12px)}
 .nav a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--red);transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease-out)}
 @media (hover:hover) and (pointer:fine){.nav a:not(.btn):hover::after{transform:scaleX(1);transform-origin:left}}
 @media (prefers-reduced-motion:reduce){.ln>span,.w>span{transform:none;animation:none;transition:none}.progress{display:none}}
+
+/* ===== Self-hosted fonts (no request to Google) ===== */
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/barlow-condensed-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/barlow-condensed-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;font-display:swap;src:url(/assets/fonts/barlow-condensed-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:900;font-display:swap;src:url(/assets/fonts/barlow-condensed-latin-900-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/barlow-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/barlow-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/barlow-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/barlow-latin-700-normal.woff2) format('woff2')}
+
+/* ===== Cookie choice + privacy page ===== */
+.cc{position:fixed;left:16px;right:16px;bottom:16px;z-index:300;max-width:560px;margin-left:auto;background:rgba(14,14,16,.97);border:1px solid var(--border-strong);border-radius:6px;padding:18px;box-shadow:0 24px 60px -24px rgba(0,0,0,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transform:translateY(16px);opacity:0;transition:transform .35s cubic-bezier(.23,1,.32,1),opacity .3s ease}
+.cc.on{transform:none;opacity:1}
+.cc p{margin:0 0 14px;font-size:.95rem;line-height:1.55;color:var(--text)}
+.cc a{color:#fff;text-decoration:underline}
+.cc-btns{display:flex;gap:10px}
+.cc-btns .btn{flex:1;min-height:46px;padding:.6rem 1rem}
+.linkish{background:none;border:0;padding:0;font:inherit;font-size:.8rem;color:var(--muted);cursor:pointer}
+.linkish:hover{color:#fff}
+.prose h2{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:1.45rem;line-height:1.1;margin:2.4rem 0 .7rem}
+.prose p{color:var(--text);line-height:1.7;margin:0 0 1rem}
+.prose a{color:#fff}
+.table-wrap{overflow-x:auto;margin:1rem 0 1.5rem}
+.prose table{width:100%;border-collapse:collapse;font-size:.92rem;color:var(--text)}
+.prose th,.prose td{text-align:left;padding:.65rem .7rem;border-bottom:1px solid var(--border-strong);vertical-align:top}
+.prose th{color:#fff;font-weight:600}
+@media(max-width:600px){.cc{left:10px;right:10px;bottom:10px;padding:16px}}
