@@ -620,3 +620,13 @@ html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav) + 12px)}
 .prose th,.prose td{text-align:left;padding:.65rem .7rem;border-bottom:1px solid var(--border-strong);vertical-align:top}
 .prose th{color:#fff;font-weight:600}
 @media(max-width:600px){.cc{left:10px;right:10px;bottom:10px;padding:16px}}
+/* Welcome card: language first, then cookies (Dec 2026) */
+.cc .cc-s1,.cc .cc-s2{display:none}
+.cc[data-step="1"] .cc-s1,.cc[data-step="2"] .cc-s2{display:block;animation:ccIn .28s cubic-bezier(.23,1,.32,1)}
+@keyframes ccIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.cc .cc-t{font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:1.15rem;margin:0 0 12px}
+.cc .cc-sep{color:var(--red,#e10600);margin:0 .3em}
+.cc .cc-pick{border-color:#fff}
+.cc .cc-s2 p{font-size:.88rem}
+@media(max-width:600px){.cc .cc-s2 p{font-size:.82rem;margin-bottom:12px}.cc-btns .btn{min-height:42px}}
+@media(prefers-reduced-motion:reduce){.cc[data-step] .cc-s1,.cc[data-step] .cc-s2{animation:none}}

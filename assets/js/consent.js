@@ -42,25 +42,39 @@
     hide();
   }
 
-  var box;
+  var box, hasLang = false;
+  try { var sl = localStorage.getItem('lang'); hasLang = sl === 'en' || sl === 'es'; } catch (e) {}
+  function setLang(l) {
+    var b = d.querySelector('[data-set-lang="' + l + '"]');
+    if (b) b.click(); else { d.documentElement.lang = l; try { localStorage.setItem('lang', l); } catch (e) {} }
+  }
+  function step(n) { box.setAttribute('data-step', n); var f = box.querySelector('.cc-s' + n + ' button'); if (f && n === 2) f.focus({ preventScroll: true }); }
   function build() {
     box = d.createElement('div');
-    box.className = 'cc'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Cookies');
+    box.className = 'cc'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Language and cookies');
+    var cur = d.documentElement.lang === 'es' ? 'es' : 'en';
     box.innerHTML =
-      '<p><span data-en>I count visits to this site without cookies. If you accept, I also use cookies (PostHog and Google Analytics) to see roughly where visitors come from. <a href="/privacy/">Privacy</a></span>' +
-      '<span data-es>Cuento las visitas a esta web sin cookies. Si aceptas, también uso cookies (PostHog y Google Analytics) para saber aproximadamente desde dónde llegan las visitas. <a href="/privacy/">Privacidad</a></span></p>' +
+      '<div class="cc-s1"><p class="cc-t">Choose your language <span class="cc-sep">·</span> Elige tu idioma</p>' +
+      '<div class="cc-btns"><button type="button" class="btn btn-ghost' + (cur === 'en' ? ' cc-pick' : '') + '" data-cl="en">English</button>' +
+      '<button type="button" class="btn btn-ghost' + (cur === 'es' ? ' cc-pick' : '') + '" data-cl="es">Español</button></div></div>' +
+      '<div class="cc-s2"><p><span data-en>OK to use analytics cookies (PostHog, Google Analytics) to see roughly where visitors come from? <a href="/privacy/">Privacy</a></span>' +
+      '<span data-es>¿Puedo usar cookies de analítica (PostHog, Google Analytics) para ver aproximadamente desde dónde llegan las visitas? <a href="/privacy/">Privacidad</a></span></p>' +
       '<div class="cc-btns"><button type="button" class="btn btn-ghost" data-cc="no"><span data-en>Decline</span><span data-es>Rechazar</span></button>' +
-      '<button type="button" class="btn btn-ghost" data-cc="yes"><span data-en>Accept</span><span data-es>Aceptar</span></button></div>';
+      '<button type="button" class="btn btn-ghost" data-cc="yes"><span data-en>Accept</span><span data-es>Aceptar</span></button></div></div>';
     d.body.appendChild(box);
-    box.addEventListener('click', function (e) { var b = e.target.closest('[data-cc]'); if (b) save(b.getAttribute('data-cc')); });
+    box.addEventListener('click', function (e) {
+      var l = e.target.closest('[data-cl]');
+      if (l) { setLang(l.getAttribute('data-cl')); hasLang = true; step(2); return; }
+      var b = e.target.closest('[data-cc]'); if (b) save(b.getAttribute('data-cc'));
+    });
   }
-  function show() { if (!box) build(); box.hidden = false; requestAnimationFrame(function () { box.classList.add('on'); }); }
+  function show(n) { if (!box) build(); step(n || 2); box.hidden = false; requestAnimationFrame(function () { box.classList.add('on'); }); }
   function hide() { if (!box) return; box.classList.remove('on'); setTimeout(function () { box.hidden = true; }, 350); }
 
   function start() {
     if (choice === 'yes') loadGA();
-    if (choice === null) show();
-    d.addEventListener('click', function (e) { if (e.target.closest('[data-cookie-settings]')) { e.preventDefault(); show(); } });
+    if (choice === null) show(hasLang ? 2 : 1);
+    d.addEventListener('click', function (e) { if (e.target.closest('[data-cookie-settings]')) { e.preventDefault(); show(2); } });
   }
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', start); else start();
 })();
