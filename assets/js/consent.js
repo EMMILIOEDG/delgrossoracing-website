@@ -3,6 +3,13 @@
    - After "Accept": PostHog may use a cookie (adds country and city) and Google Analytics loads.
    - The choice is kept in localStorage "evdg-consent" for 12 months. Footer: "Cookie settings". */
 (function () {
+  /* Owner switch: open delgrossoracing.com/?me=1 once on your own devices to stop counting yourself (?me=0 undoes it). */
+  try {
+    var q = location.search;
+    if (/[?&]me=1/.test(q)) localStorage.setItem('evdg-me', '1');
+    if (/[?&]me=0/.test(q)) localStorage.removeItem('evdg-me');
+    if (localStorage.getItem('evdg-me') === '1') { if (/[?&]me=1/.test(q)) alert('Your visits on this device are no longer counted.'); return; }
+  } catch (e) {}
   var KEY = 'evdg-consent', d = document, choice = null, gaLoaded = false;
   try { var v = JSON.parse(localStorage.getItem(KEY) || 'null'); if (v && v.t && Date.now() - v.t < 365 * 864e5) choice = v.c; } catch (e) {}
 
