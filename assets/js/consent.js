@@ -54,13 +54,14 @@
     box.className = 'cc'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Language and cookies');
     var cur = d.documentElement.lang === 'es' ? 'es' : 'en';
     box.innerHTML =
-      '<div class="cc-s1"><p class="cc-t">Choose your language <span class="cc-sep">·</span> Elige tu idioma</p>' +
+      '<div class="cc-in"><p class="cc-logo">Del Grosso<b>Racing</b></p>' +
+      '<div class="cc-s1"><p class="cc-t">Choose your language<span>Elige tu idioma</span></p>' +
       '<div class="cc-btns"><button type="button" class="btn btn-ghost' + (cur === 'en' ? ' cc-pick' : '') + '" data-cl="en">English</button>' +
       '<button type="button" class="btn btn-ghost' + (cur === 'es' ? ' cc-pick' : '') + '" data-cl="es">Español</button></div></div>' +
-      '<div class="cc-s2"><p><span data-en>OK to use analytics cookies (PostHog, Google Analytics) to see roughly where visitors come from? <a href="/privacy/">Privacy</a></span>' +
+      '<div class="cc-s2"><p class="cc-t"><span data-en>Cookies</span><span data-es>Cookies</span></p><p><span data-en>OK to use analytics cookies (PostHog, Google Analytics) to see roughly where visitors come from? <a href="/privacy/">Privacy</a></span>' +
       '<span data-es>¿Puedo usar cookies de analítica (PostHog, Google Analytics) para ver aproximadamente desde dónde llegan las visitas? <a href="/privacy/">Privacidad</a></span></p>' +
       '<div class="cc-btns"><button type="button" class="btn btn-ghost" data-cc="no"><span data-en>Decline</span><span data-es>Rechazar</span></button>' +
-      '<button type="button" class="btn btn-ghost" data-cc="yes"><span data-en>Accept</span><span data-es>Aceptar</span></button></div></div>';
+      '<button type="button" class="btn btn-ghost" data-cc="yes"><span data-en>Accept</span><span data-es>Aceptar</span></button></div></div></div>';
     d.body.appendChild(box);
     box.addEventListener('click', function (e) {
       var l = e.target.closest('[data-cl]');
@@ -68,8 +69,8 @@
       var b = e.target.closest('[data-cc]'); if (b) save(b.getAttribute('data-cc'));
     });
   }
-  function show(n) { if (!box) build(); step(n || 2); box.hidden = false; requestAnimationFrame(function () { box.classList.add('on'); }); }
-  function hide() { if (!box) return; box.classList.remove('on'); setTimeout(function () { box.hidden = true; }, 350); }
+  function show(n) { if (!box) build(); step(n || 2); box.hidden = false; requestAnimationFrame(function () { box.classList.add('on'); d.documentElement.classList.add('cc-lock'); }); }
+  function hide() { if (!box) return; box.classList.remove('on'); d.documentElement.classList.remove('cc-lock'); setTimeout(function () { box.hidden = true; }, 350); }
 
   function start() {
     if (choice === 'yes') loadGA();
